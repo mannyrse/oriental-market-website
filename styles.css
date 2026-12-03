@@ -1220,6 +1220,21 @@ img {
     color: var(--color-text);
 }
 
+.visit-directions {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    color: var(--color-logo);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.visit-directions:hover,
+.visit-directions:focus-visible {
+    text-decoration-thickness: 2px;
+}
+
 .hours {
     margin: 0;
 }

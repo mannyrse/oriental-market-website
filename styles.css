@@ -129,20 +129,19 @@ img {
     color: var(--color-logo);
 }
 
-/* Hero  */
+/* Hero */
 
 .hero {
-    min-height: calc(100vh - 7rem);
     display: flex;
     align-items: center;
-    padding-block: 3rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
 }
 
 .hero-inner {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 3rem;
+    gap: clamp(2rem, 5vw, 4.5rem);
     max-width: var(--container-width);
     padding-inline: 0;
     width: calc(100% - var(--gutter) * 2);
@@ -161,11 +160,11 @@ img {
 }
 
 .hero-text h1 {
-    margin: 0 0 1.75rem;
+    margin: 0 0 1.5rem;
     font-weight: 600;
-    font-size: clamp(1.875rem, 3.3vw, 2.75rem);
-    line-height: 1.1;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     color: var(--color-text);
 }
 
@@ -179,11 +178,53 @@ img {
 }
 
 .hero-text p {
+    max-width: 30rem;
     margin: 0;
     font-weight: 400;
-    font-size: clamp(1rem, 1.2vw, 1.125rem);
-    line-height: 1.5;
-    color: var(--color-subtext);
+    font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+    line-height: 1.55;
+    color: var(--color-text);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 0.85rem 1.6rem;
+    border: 2px solid var(--color-logo);
+    border-radius: 4px;
+    background-color: var(--color-logo);
+    color: var(--color-bg);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+    background-color: transparent;
+    color: var(--color-logo);
+}
+
+.hero-button--outline {
+    background-color: transparent;
+    color: var(--color-logo);
+}
+
+.hero-button--outline:hover,
+.hero-button--outline:focus-visible {
+    background-color: var(--color-logo);
+    color: var(--color-bg);
+}
+
+.hero-button:focus-visible {
+    outline: 2px solid var(--color-logo);
+    outline-offset: 3px;
 }
 
 /* Hero photo + badge */
@@ -191,20 +232,22 @@ img {
 .hero-visual {
     position: relative;
     width: 100%;
-    max-width: 29rem;
-    justify-self: end;
 }
 
 .hero-photo {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 2;
     overflow: hidden;
     border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(48, 51, 47, 0.18);
 }
 
 .hero-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
+    /* warms up the overcast sky a little; delete this line to use the photo as is */
+    filter: saturate(1.1) contrast(1.04);
 }
 
 /* Shopping-bag badge: maroon bag body + a handle drawn with ::before */
@@ -451,7 +494,7 @@ img {
 
 .category-card {
     --card-color: var(--color-green);
-    --list-text: #fff;
+    --list-text: var(--color-card-text);
     display: flex;
     flex-direction: column;
 }
@@ -510,23 +553,62 @@ img {
     scroll-snap-align: start;
 }
 
+/* The list slide clips its corner circle; the photo slide is left alone */
+.category-slide:not(.category-slide--image) {
+    overflow: hidden;
+}
+
+.category-slide:not(.category-slide--image)::before {
+    content: "";
+    position: absolute;
+    top: -3rem;
+    right: -3rem;
+    width: 10rem;
+    height: 10rem;
+    border-radius: 50%;
+    background-color: #fff;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
 .category-list {
+    position: relative;
     margin: 0;
     padding: 1.75rem 3rem 3rem;
+    list-style: none;
     color: var(--list-text);
-    font-weight: 500;
-    font-size: clamp(0.875rem, 1.05vw, 1rem);
+    font-weight: 600;
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
     line-height: 1.5;
 }
 
 .category-list[data-columns="2"] {
     columns: 2;
-    column-gap: 1.5rem;
+    column-gap: 2rem;
 }
 
 .category-list li {
+    position: relative;
     break-inside: avoid;
-    padding-left: 0.25rem;
+    padding: 0.45rem 0 0.45rem 1.35rem;
+    border-bottom: 1px dashed rgba(30, 30, 30, 0.22);
+}
+
+.category-list li:last-child {
+    border-bottom: 0;
+}
+
+/* Round bullet, like the hole in the price tags */
+.category-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: calc(0.45rem + 0.75em - 0.25rem);
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 0 0 2px rgba(30, 30, 30, 0.35);
 }
 
 /* The photo fills the slide so only the list decides the card's height */
@@ -1719,10 +1801,6 @@ img {
         padding-top: 1.25rem;
     }
 
-    .hero {
-        min-height: 0;
-    }
-
     .hero-inner {
         grid-template-columns: 1fr;
         gap: 2rem;
@@ -1730,14 +1808,6 @@ img {
 
     .hero-text h1 .line {
         display: inline;
-    }
-
-    .hero-visual {
-        max-width: none;
-    }
-
-    .hero-photo {
-        aspect-ratio: 4 / 3;
     }
 
     .hero-badge {

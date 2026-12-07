@@ -5,7 +5,7 @@
     --color-bg-alt: #EAE3D7;
     --color-logo: #681630;
     --color-text: #30332F;
-    --color-subtext: #7D7D7D;
+    --color-subtext: #5F5F5B;
     --color-line: #BDBBB5;
     --color-card-text: #1E1E1E;
     --color-title-box: #EAE4CC;
@@ -100,7 +100,7 @@ img {
     color: var(--color-logo);
     font-family: var(--font-logo);
     font-weight: 700;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.5rem, 2.4vw, 2rem);
     text-transform: uppercase;
 }
 
@@ -108,7 +108,7 @@ img {
     color: var(--color-text);
     font-family: var(--font-logo);
     font-weight: 600;
-    font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+    font-size: clamp(0.875rem, 1.4vw, 1.125rem);
     text-transform: uppercase;
 }
 
@@ -120,7 +120,7 @@ img {
 
 .nav a {
     font-weight: 500;
-    font-size: clamp(0.875rem, 1.1vw, 1rem);
+    font-size: clamp(1rem, 1.2vw, 1.0625rem);
     color: var(--color-text);
 }
 
@@ -307,7 +307,7 @@ img {
     background-color: var(--tag-color);
     color: var(--tag-text);
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -327,7 +327,7 @@ img {
 .section-title {
     margin: 0 0 1rem;
     font-weight: 600;
-    font-size: clamp(1.8rem, 2.7vw, 2.4rem);
+    font-size: clamp(2.25rem, 3.8vw, 3.25rem);
     line-height: 1.1;
     letter-spacing: -0.025em;
     color: var(--title-color, var(--color-text));
@@ -353,7 +353,7 @@ img {
 .section-sub {
     margin: 0;
     font-weight: 400;
-    font-size: clamp(0.9375rem, 1.1vw, 1rem);
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
     color: var(--color-subtext);
 }
 
@@ -391,7 +391,7 @@ img {
 .card {
     --card-color: var(--color-green);
     flex: 0 0 auto;
-    width: 11rem;
+    width: 13rem;
     /* margin (not gap) keeps the loop seamless */
     margin-right: 1.5rem;
     padding: 0.5rem 0.5rem 1.1rem;
@@ -444,7 +444,7 @@ img {
 .card-country {
     margin: 0.75rem 0 0.35rem;
     font-weight: 500;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--card-color);
@@ -578,7 +578,7 @@ img {
     list-style: none;
     color: var(--list-text);
     font-weight: 600;
-    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
     line-height: 1.5;
 }
 
@@ -704,7 +704,7 @@ img {
 .category-title h3 {
     margin: 0;
     font-weight: 600;
-    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    font-size: clamp(1.15rem, 1.5vw, 1.375rem);
     line-height: 1.3;
     color: var(--color-card-text);
 }
@@ -712,7 +712,7 @@ img {
 .category-title p {
     margin: 0.3rem 0 0;
     font-weight: 500;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     color: var(--color-card-text);
 }
 
@@ -1144,7 +1144,7 @@ img {
     max-width: 36rem;
     margin: 0 0 1rem;
     font-weight: 400;
-    font-size: clamp(1rem, 1.15vw, 1.0625rem);
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
     line-height: 1.6;
     color: var(--color-text);
 }
@@ -1173,7 +1173,7 @@ img {
 
 .about-fact strong {
     font-weight: 600;
-    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
     line-height: 1.1;
     letter-spacing: -0.02em;
     color: var(--color-logo);
@@ -1181,7 +1181,7 @@ img {
 
 .about-fact span {
     font-weight: 500;
-    font-size: 0.875rem;
+    font-size: 1rem;
     color: var(--color-text);
 }
 
@@ -1269,7 +1269,7 @@ img {
 .visit-phone {
     margin: 1rem 0 0;
     font-weight: 600;
-    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
     color: var(--color-logo);
 }
 
@@ -1286,7 +1286,7 @@ img {
 .visit-block h3 {
     margin: 0 0 0.6rem;
     font-weight: 600;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--color-logo);
@@ -1296,7 +1296,7 @@ img {
 .hours {
     font-style: normal;
     font-weight: 500;
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.5;
     text-transform: uppercase;
     color: var(--color-text);
@@ -1306,7 +1306,7 @@ img {
     display: inline-block;
     margin-top: 0.6rem;
     font-weight: 600;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     color: var(--color-logo);
     text-decoration: underline;
     text-underline-offset: 0.2em;
@@ -1323,7 +1323,7 @@ img {
 
 .hours>div {
     display: grid;
-    grid-template-columns: 6.5rem auto;
+    grid-template-columns: 7.5rem auto;
     gap: 1rem;
 }
 
@@ -1348,7 +1348,7 @@ img {
     padding: 0.35rem 0.8rem;
     border: 1px solid var(--color-logo);
     font-weight: 500;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-logo);
@@ -1437,16 +1437,16 @@ img {
 
 .footer-name {
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.5rem;
 }
 
 .footer-sub {
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: 1rem;
 }
 
 .footer-copy {
-    font-size: 0.875rem;
+    font-size: 1rem;
     opacity: 0.85;
 }
 

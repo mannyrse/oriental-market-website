@@ -96,6 +96,14 @@
         slides.setAttribute('role', 'region');
         slides.setAttribute('aria-label', category.title);
 
+        // Slide 1: the list
+        const listSlide = el('div', 'category-slide');
+        const list = el('ul', 'category-list');
+        list.dataset.columns = category.columns || 1;
+        category.items.forEach((item) => list.appendChild(el('li', '', item)));
+        listSlide.appendChild(list);
+        slides.appendChild(listSlide);
+
         // Slides 2+: photos
         const images = category.images || [];
         images.forEach((file) => {
@@ -107,15 +115,6 @@
             slide.appendChild(img);
             slides.appendChild(slide);
         });
-
-        // Slide 1: the list
-        const listSlide = el('div', 'category-slide');
-        const list = el('ul', 'category-list');
-        list.dataset.columns = category.columns || 1;
-        category.items.forEach((item) => list.appendChild(el('li', '', item)));
-        listSlide.appendChild(list);
-        slides.appendChild(listSlide);
-
 
         viewport.appendChild(slides);
 

@@ -1416,15 +1416,16 @@ img {
 .site-footer {
     background-color: var(--color-logo);
     color: var(--color-bg);
-    padding-block: 2rem;
+    padding-block: 2.5rem 2rem;
 }
 
-.footer-inner {
+.footer-top {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1rem 2rem;
+    gap: 1.5rem 2rem;
+    padding-bottom: 1.75rem;
 }
 
 .footer-brand {
@@ -1445,9 +1446,34 @@ img {
     font-size: 1rem;
 }
 
-.footer-copy {
+.footer-contact {
+    font-style: normal;
+    font-weight: 500;
     font-size: 1rem;
+    line-height: 1.7;
+    text-align: right;
+}
+
+.footer-contact a:hover,
+.footer-contact a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.footer-bottom {
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(246, 244, 237, 0.25);
+}
+
+.footer-copy {
+    font-size: 0.9375rem;
     opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .footer-contact {
+        text-align: left;
+    }
 }
 
 /* Restaurant popup */
